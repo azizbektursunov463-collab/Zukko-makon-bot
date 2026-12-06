@@ -232,5 +232,48 @@ def get_informatics_by_id(qid):
         q = f"[Savol #{qid:,} / 4,000,000] Python kodining natijasini toping:\ns = 0\nfor i in range(1, {n + 1}):\n    if i % 2 == 0: s += i\nprint(s)"
         opts, idx = _make_options(rng, ans, [sum(range(1, n + 1)), ans + 2, max(0, ans - 2)])
     return (q, opts, idx)
+    IELTS_TEMPLATES = [
+    ("Had the company ___ the warning signs earlier, it could have averted the crisis.", ["heeded", "been heeded", "heeding", "to heed"]),
+    ("Scarcely ___ the podium when the protesters began chanting slogans.", ["had the minister reached", "the minister had reached", "did the minister reach", "reached the minister"]),
+    ("The proliferation of misinformation online has ___ public trust in media.", ["eroded", "bolstered", "alleviated", "corroborated"]),
+    ("Not only ___ to submit the report on time, but he also fabricated data.", ["did he fail", "he failed", "failed he", "he did fail"]),
+    ("Her ___ grasp of macroeconomic theory impressed the entire committee.", ["comprehensive", "superficial", "erratic", "ambiguous"]),
+    ("By tomorrow morning, the hikers ___ in the cave for over 48 hours.", ["will have been trapped", "will be trapped", "are trapped", "have been trapped"]),
+    ("The new legislation aims to ___ the adverse effects of deforestation.", ["mitigate", "exacerbate", "perpetuate", "instigate"]),
+    ("Were it not for the endowment, the research institute ___ years ago.", ["would have closed", "would close", "had closed", "will have closed"]),
+    ("His argument was so ___ that even his fiercest detractors conceded defeat.", ["cogent", "fallacious", "vacuous", "tenuous"]),
+    ("The witness's testimony was dismissed due to ___ contradictions.", ["glaring", "subtle", "negligible", "harmonious"]),
+    ("Little ___ that a simple accident would revolutionize modern medicine.", ["did Fleming realize", "Fleming realized", "realized Fleming", "Fleming did realize"]),
+    ("The diplomat's remarks were deliberately ___ so as not to offend anyone.", ["equivocal", "explicit", "blunt", "tactless"]),
+    ("She insisted on ___ the contract by an independent legal advisor.", ["having reviewed", "being reviewed", "reviewing", "to review"]),
+    ("A sudden ___ in raw material costs forced the manufacturer to raise prices.", ["upsurge", "dwindling", "stagnation", "recession"]),
+    ("Under no circumstances ___ confidential client data to third parties.", ["should employees disclose", "employees should disclose", "employees disclose", "disclose employees"]),
+]
+
+def get_ielts_by_id(qid):
+    rng = random.Random(f"ielts_{qid}")
+    pair = IELTS_TEMPLATES[qid % len(IELTS_TEMPLATES)]
+    text, opts_raw = pair
+    correct, w1, w2, w3 = opts_raw
+    opts = [correct, w1, w2, w3]
+    rng.shuffle(opts)
+    return (f"[Question #{qid:,} / 4,000,000] {text}", opts, opts.index(correct))
+
+def generate_40_questions(subject):
+    selected_ids = random.sample(range(1, TOTAL_PER_SUBJECT + 1), 40)
+    out = list()
+    for qid in selected_ids:
+        if "Matematika" in subject:
+            out.append(get_math_by_id(qid))
+        elif "Fizika" in subject:
+            out.append(get_physics_by_id(qid))
+        elif "Kimyo" in subject:
+            out.append(get_chemistry_by_id(qid))
+        elif "Informatika" in subject:
+            out.append(get_informatics_by_id(qid))
+        else:
+            out.append(get_ielts_by_id(qid))
+    return out
+
 
 
