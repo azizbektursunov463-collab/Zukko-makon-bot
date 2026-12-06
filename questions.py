@@ -146,4 +146,91 @@ def get_physics_by_id(qid):
         q = f"[Savol #{qid:,} / 4,000,000] {q_charge} Kl zaryad {b_ind} Tl magnit maydonga tik ravishda {v} m/s tezlik bilan kirdi. Lorens kuchini (N) toping."
         opts, idx = _make_options(rng, ans, [q_charge * b_ind, ans // 2, ans + 20])
     return (q, opts, idx)
+    def get_chemistry_by_id(qid):
+    rng = random.Random(f"chem_{qid}")
+    q_type = qid % 6
+    if q_type == 1:
+        n = rng.randint(2, 95)
+        ans = round(n * 22.4, 1)
+        q = f"[Savol #{qid:,} / 4,000,000] Normal sharoitda (n.sh.) {n} mol CO₂ gazi qancha hajmni (litr) egallaydi?"
+        opts, idx = _make_options(rng, ans, [n * 44, round(n * 11.2, 1), ans + 22.4])
+    elif q_type == 2:
+        m_salt = rng.randint(10, 300)
+        m_water = rng.randint(120, 1500)
+        ans = round((m_salt / (m_salt + m_water)) * 100, 1)
+        q = f"[Savol #{qid:,} / 4,000,000] {m_salt} g tuz {m_water} g suvda eritildi. Eritmadagi tuzning massa ulushini (%) toping."
+        opts, idx = _make_options(rng, ans, [round((m_salt / m_water) * 100, 1), ans + 5.0, ans - 2.5])
+    elif q_type == 3:
+        n_caco3 = rng.randint(1, 80)
+        ans = n_caco3 * 56
+        q = f"[Savol #{qid:,} / 4,000,000] {n_caco3 * 100} g CaCO₃ to'liq parchalanganda necha gramm CaO hosil bo'ladi?"
+        opts, idx = _make_options(rng, ans, [n_caco3 * 44, n_caco3 * 100, ans + 28])
+    elif q_type == 4:
+        n_alkane = rng.randint(4, 90)
+        ans = 2 * n_alkane + 2
+        q = f"[Savol #{qid:,} / 4,000,000] Tarkibida {n_alkane} ta uglerod atomi bo'lgan alkanda nechta vodorod atomi bo'ladi?"
+        opts, idx = _make_options(rng, ans, [2 * n_alkane, 2 * n_alkane - 2, n_alkane + 2])
+    elif q_type == 5:
+        m_naoh = rng.randint(1, 70) * 40
+        ans = (m_naoh // 40) * 98 // 2
+        q = f"[Savol #{qid:,} / 4,000,000] {m_naoh} g NaOH ni to'liq neytrallash uchun necha gramm H₂SO₄ kerak?"
+        opts, idx = _make_options(rng, ans, [(m_naoh // 40) * 98, ans + 49, m_naoh])
+    else:
+        v_h2 = rng.randint(2, 120) * 2
+        ans = v_h2 // 2
+        q = f"[Savol #{qid:,} / 4,000,000] {v_h2} litr H₂ to'liq yonishi uchun necha litr O₂ sarflanadi (n.sh.)?"
+        opts, idx = _make_options(rng, ans, [v_h2, v_h2 * 2, ans + 4])
+    return (q, opts, idx)
+
+def get_informatics_by_id(qid):
+    rng = random.Random(f"info_{qid}")
+    q_type = qid % 8
+    if q_type == 1:
+        num = rng.randint(35, 511)
+        ans = format(num, "b")
+        q = f"[Savol #{qid:,} / 4,000,000] O'nlik sanoq sistemasidagi {num} sonini ikkilik (2-lik) sanoq sistemasiga o'tkazing."
+        opts, idx = _make_options(rng, ans, [format(num + 1, "b"), format(num - 2, "b"), format(num ^ 3, "b")])
+    elif q_type == 2:
+        kb = rng.randint(2, 64)
+        ans = kb * 1024
+        q = f"[Savol #{qid:,} / 4,000,000] {kb} Kilobayt (KB) axborot necha baytga (Byte) teng?"
+        opts, idx = _make_options(rng, ans, [kb * 1000, kb * 8, kb * 512])
+    elif q_type == 3:
+        a = rng.randint(15, 85)
+        b = rng.randint(3, 12)
+        ans = (a // b) + (a % b)
+        q = f"[Savol #{qid:,} / 4,000,000] Python kodining natijasini toping:\na = {a}; b = {b}\nprint((a // b) + (a % b))"
+        opts, idx = _make_options(rng, ans, [round(a / b, 1), a // b, (a // b) * (a % b)])
+    elif q_type == 4:
+        num = rng.randint(40, 999)
+        ans = format(num, "X")
+        q = f"[Savol #{qid:,} / 4,000,000] O'nlik sanoq sistemasidagi {num} sonining o'n oltilik (16-lik) ko'rinishini toping."
+        opts, idx = _make_options(rng, ans, [format(num + 1, "X"), format(num - 1, "X"), format(num, "o")])
+    elif q_type == 5:
+        a = rng.randint(0, 1)
+        b = rng.randint(0, 1)
+        c = rng.randint(0, 1)
+        ans = int((a and not b) or c)
+        q = f"[Savol #{qid:,} / 4,000,000] Mantiqiy ifoda qiymatini hisoblang: (A AND NOT B) OR C, agar A={a}, B={b}, C={c} bo'lsa."
+        opts = ["0", "1", "2", "Aniqlanmagan"]
+        return (q, opts, opts.index(str(ans)))
+    elif q_type == 6:
+        w = 64 * rng.randint(1, 8)
+        h = 64 * rng.randint(1, 6)
+        bits = 8 * rng.randint(1, 3)
+        ans = (w * h * bits) // (8 * 1024)
+        q = f"[Savol #{qid:,} / 4,000,000] O'lchami {w}x{h} piksel va rang chuqurligi {bits} bit bo'lgan rastrli tasvirning xotiradagi hajmini (KB) toping."
+        opts, idx = _make_options(rng, ans, [ans * 2, ans * 8, max(1, ans // 2)])
+    elif q_type == 7:
+        num = rng.randint(30, 500)
+        ans = format(num, "o")
+        q = f"[Savol #{qid:,} / 4,000,000] O'nlik sanoq sistemasidagi {num} sonini sakkizlik (8-lik) sanoq sistemasiga o'tkazing."
+        opts, idx = _make_options(rng, ans, [format(num + 1, "o"), format(num - 1, "o"), str(num)])
+    else:
+        n = rng.randint(5, 15)
+        ans = sum(i for i in range(1, n + 1) if i % 2 == 0)
+        q = f"[Savol #{qid:,} / 4,000,000] Python kodining natijasini toping:\ns = 0\nfor i in range(1, {n + 1}):\n    if i % 2 == 0: s += i\nprint(s)"
+        opts, idx = _make_options(rng, ans, [sum(range(1, n + 1)), ans + 2, max(0, ans - 2)])
+    return (q, opts, idx)
+
 
