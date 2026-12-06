@@ -24,51 +24,117 @@ def _opts(rng, ans, wrongs):
 
 
 def _math(qid):
-  r = random.Random(f"m_{qid}")
-  t = qid % 6
-  if t == 0:
-    a, b, c = r.randint(2, 9), r.randint(2, 5), r.randint(1, 90)
-    ans = a**b + c
-    q = f"[#{qid:,}] Logarifmik tenglamani yeching: log_{a}(x - {c}) = {b}"
-    return (q, *_opts(r, ans, [ans + c, a * b + c, ans - 2]))
-  if t == 1:
-    k, m, lim = r.randint(2, 15), r.randint(1, 12), r.randint(2, 7)
-    ans = k * (lim**3) + m * (lim**2)
-    q = (
-        f"[#{qid:,}] Aniq integralni hisoblang: ∫₀^{lim} ({3*k}x² + {2*m}x) dx"
-    )
-    return (q, *_opts(r, ans, [ans + lim, ans - k, 3 * k * lim + 2 * m]))
-  if t == 2:
-    a1, d, n = r.randint(-40, 80), r.randint(3, 22), r.randint(15, 70)
-    ans = ((2 * a1 + (n - 1) * d) * n) // 2
-    q = (
-        f"[#{qid:,}] Arifmetik progressiyada a₁={a1}, d={d} bo'lsa, dastlabki"
-        f" {n} ta had yig'indisini toping."
-    )
-    return (q, *_opts(r, ans, [ans + d, ans - n, a1 + (n - 1) * d]))
-  if t == 3:
-    s, p = r.randint(5, 22), r.randint(2, 18)
-    ans = s**3 - 3 * p * s
-    q = (
-        f"[#{qid:,}] x² - {s}x + {p} = 0 tenglama ildizlari x₁, x₂ bo'lsa, x₁³"
-        " + x₂³ ni toping."
-    )
-    return (q, *_opts(r, ans, [s**3 + 3 * p * s, s**2 - 2 * p, ans + 10]))
-  if t == 4:
-    a, b, x0 = r.randint(2, 11), r.randint(3, 18), r.randint(2, 9)
-    ans = 3 * a * (x0**2) - 2 * b * x0
-    q = (
-        f"[#{qid:,}] f(x) = {a}x³ - {b}x² + 19 funksiyaning x₀ = {x0}"
-        " nuqtadagi hosilasini toping."
-    )
-    return (q, *_opts(r, ans, [ans + 2 * b, a * (x0**3) - b * (x0**2), ans - 6]))
-  n, k = r.randint(8, 22), r.randint(3, 6)
-  ans = math.comb(n, k)
-  q = (
-      f"[#{qid:,}] {n} nafar o'quvchidan olimpiada uchun {k} kishilik jamoani"
-      " necha xil usulda tuzish mumkin?"
-  )
-  return (q, *_opts(r, ans, [math.perm(n, k), ans + n, ans - k]))
+    r = random.Random(f"m_{qid}")
+    t = qid % 32
+    a, b, c = r.randint(2, 9), r.randint(2, 7), r.randint(1, 15)
+
+    if t == 0:
+        ans = a**b + c
+        return f"[#{qid:,}] log_{a}(x - {c}) = {b} tenglamani yeching.", *_opts(r, ans, [ans + c, a * b + c, a**b - c])
+    elif t == 1:
+        x, y = a * b, a * (b + 1)
+        ans = math.gcd(x, y)
+        return f"[#{qid:,}] EKUB({x}; {y}) ni toping.", *_opts(r, ans, [ans * 2, math.lcm(x, y), ans + 1])
+    elif t == 2:
+        ans = (9 - (a + b + 1) % 9) % 9
+        return f"[#{qid:,}] {a}{b}*1 soni 9 ga bo'linishi uchun * o'rniga necha qo'yiladi?", *_opts(r, ans, [(ans + 3) % 10, (ans + 5) % 10, (ans + 7) % 10])
+    elif t == 3:
+        ans = b * (a + 1) + 1
+        return f"[#{qid:,}] {b} + 1/{a+1} aralash sonini noto'g'ri kasrga aylantiring (suratni toping).", *_opts(r, ans, [b + a + 2, b * a + 1, ans + a])
+    elif t == 4:
+        son = a * 20
+        ans = (son * 25) // 100
+        return f"[#{qid:,}] {son} sonining 25% ini toping.", *_opts(r, ans, [ans + 5, ans * 2, son - ans])
+    elif t == 5:
+        x, y = a + 10, b
+        ans = (x - y) * (x + y)
+        return f"[#{qid:,}] Hisoblang: {x}² - {y}²", *_opts(r, ans, [(x - y)**2, x**2 + y**2, ans + 10])
+    elif t == 6:
+        x = a + 5
+        ans = x + b
+        return f"[#{qid:,}] x = {x} bo'lsa, (x² - {b**2}) / (x - {b}) ni toping.", *_opts(r, ans, [x - b, x**2 - b, ans + 3])
+    elif t == 7:
+        ans = a * b
+        return f"[#{qid:,}] Hisoblang: √({a**2} · {b**2})", *_opts(r, ans, [a + b, a**2 * b, ans + 4])
+    elif t == 8:
+        return f"[#{qid:,}] sin²{a*5}° + cos²{a*5}° + tg45° ni hisoblang.", *_opts(r, 2, [1, 0, 3])
+    elif t == 9:
+        ans = b + 2
+        return f"[#{qid:,}] log_{a}({a**b}) + log_{a}({a**2}) ni hisoblang.", *_opts(r, ans, [b * 2, b - 1, a])
+    elif t == 10:
+        rhs = a * c + b
+        return f"[#{qid:,}] {a}x + {b} = {rhs} tenglamaning ildizini toping.", *_opts(r, c, [c + 2, c - 2, -c])
+    elif t == 11:
+        s, p = a + b, a * b
+        ans = a**2 + b**2
+        return f"[#{qid:,}] x² - {s}x + {p} = 0 ildizlari x₁, x₂ bo'lsa, x₁² + x₂² ni toping.", *_opts(r, ans, [s**2, ans + 2 * p, abs(ans - p) + 1])
+    elif t == 12:
+        k = b + 3
+        ans = k**2 - a
+        return f"[#{qid:,}] √(x + {a}) = {k} tenglamani yeching.", *_opts(r, ans, [k**2 + a, k - a, ans + 3])
+    elif t == 13:
+        ans = 2 * a
+        return f"[#{qid:,}] |x - {a}| = {c} tenglama ildizlari yig'indisini toping.", *_opts(r, ans, [a + c, 0, 2 * c + 1])
+    elif t == 14:
+        rhs = a**(b + 1)
+        return f"[#{qid:,}] {a}^(x + 1) = {rhs} tenglamani yeching.", *_opts(r, b, [b + 1, b + 2, b - 1])
+    elif t == 15:
+        s, d = c + a, c - a
+        ans = c * a
+        return f"[#{qid:,}] x + y = {s} va x - y = {d} bo'lsa, x·y ni toping.", *_opts(r, ans, [s * d, ans + 4, abs(ans - 3) + 1])
+    elif t == 16:
+        y = a + b + 1
+        ans = y - a - 1
+        return f"[#{qid:,}] (x - {a})(x - {y}) < 0 tengsizlikning nechta butun yechimi bor?", *_opts(r, ans, [y - a + 1, y - a, ans + 2])
+    elif t == 17:
+        return f"[#{qid:,}] f(x) = √(x - {c}) funksiyaning aniqlanish sohasini toping.", *_opts(r, f"[{c}; +∞)", [f"({c}; +∞)", f"(-∞; {c}]", f"(-∞; {c})"])
+    elif t == 18:
+        ans = a * b + c
+        return f"[#{qid:,}] f(x) = {a}x + {c} bo'lsa, f({b}) ni toping.", *_opts(r, ans, [ans + a, ans - c, a + b + c])
+    elif t == 19:
+        n = b + 5
+        ans = c + (n - 1) * a
+        return f"[#{qid:,}] Arifmetik progressiyada a₁ = {c}, d = {a} bo'lsa, a_{n} ni toping.", *_opts(r, ans, [c + n * a, ans - a, c + (n + 1) * a])
+    elif t == 20:
+        ans = a * (2**(b - 1))
+        return f"[#{qid:,}] Geometrik progressiyada b₁ = {a}, q = 2 bo'lsa, b_{b} ni toping.", *_opts(r, ans, [a * (2**b), ans * 2, a + (b - 1) * 2])
+    elif t == 21:
+        ans = 2 * a * b + c
+        return f"[#{qid:,}] f(x) = {a}x² + {c}x + 5 bo'lsa, f'({b}) ni toping.", *_opts(r, ans, [a * b + c, 2 * a * b, ans + c])
+    elif t == 22:
+        return f"[#{qid:,}] f(x) = x² - {2*a}x + {c} funksiyaning ekstremum nuqtasini toping.", *_opts(r, a, [2 * a, -a, c + 10])
+    elif t == 23:
+        ans = a * (b**3)
+        return f"[#{qid:,}] ∫₀^{b} ({3*a}x²) dx aniq integralni hisoblang.", *_opts(r, ans, [3 * a * (b**2), a * (b**2), ans + 4])
+    elif t == 24:
+        triples = [(3, 4, 5), (5, 12, 13), (6, 8, 10), (8, 15, 17)]
+        x, y, z = triples[a % 4]
+        ans = (x * y) // 2
+        return f"[#{qid:,}] Kateti {x} sm, gipotenuzasi {z} sm bo'lgan to'g'ri burchakli uchburchak yuzini toping.", *_opts(r, ans, [(x * z) // 2, x * y, x + y + z])
+    elif t == 25:
+        x, y = a * 2, (a + 2) * 2
+        ans = ((x + y) // 2) * b
+        return f"[#{qid:,}] Asoslari {x} va {y}, balandligi {b} bo'lgan trapetsiya yuzini toping.", *_opts(r, ans, [(x + y) * b, (x + y) // 2, ans + b])
+    elif t == 26:
+        return f"[#{qid:,}] Radiusi {a} sm bo'lgan doira yuzini toping.", *_opts(r, f"{a**2}π", [f"{2*a}π", f"{a}π", f"{2*(a**2)}π"])
+    elif t == 27:
+        ans = a * b + c * 2
+        return f"[#{qid:,}] a({a}; {c}) va b({b}; 2) vektorlarning skalyar ko'paytmasini toping.", *_opts(r, ans, [a * 2 + c * b, (a + b) * (c + 2), ans + 3])
+    elif t == 28:
+        ans = 6 * (a**2)
+        return f"[#{qid:,}] Qirrasi {a} sm bo'lgan kubning to'la sirti yuzini toping.", *_opts(r, ans, [a**3, 4 * (a**2), 12 * a])
+    elif t == 29:
+        return f"[#{qid:,}] Radiusi {a} sm, balandligi {b} sm bo'lgan silindr hajmini toping.", *_opts(r, f"{(a**2)*b}π", [f"{2*a*b}π", f"{a*(b**2)}π", f"{3*(a**2)*b}π"])
+    elif t == 30:
+        ans = math.comb(a + 3, 2)
+        return f"[#{qid:,}] {a + 3} nafar o'quvchidan 2 nafar navbatchini necha xil usulda tanlash mumkin?", *_opts(r, ans, [math.perm(a + 3, 2), (a + 3) * 2, ans + a])
+    else:
+        b2 = b + 1 if a == b else b
+        jami = a + b2
+        g = math.gcd(a, jami)
+        ans = f"{a // g}/{jami // g}"
+        w1 = f"{b2 // math.gcd(b2, jami)}/{jami // math.gcd(b2, jami)}"
+        return f"[#{qid:,}] Qutida {a} ta oq va {b2} ta qora shar bor. Olingan 1 ta sharning oq bo'lish ehtimolini toping.", *_opts(r, ans, [w1, f"1/{a + b2 + 1}", f"{a}/{b2 + 1}"])
 
 
 def _phys(qid):
